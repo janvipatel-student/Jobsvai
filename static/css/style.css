@@ -1,0 +1,6 @@
+body { background: #f8fafc; color: #172554; }
+.bg-primary { background-color: #1e3a8a !important; }
+.btn-primary { background-color: #1e3a8a; border-color: #1e3a8a; }
+.hero { background: linear-gradient(120deg, #1e3a8a, #0d9488); color: white; }
+.card { border: 1px solid #e2e8f0; border-radius: 14px; }
+footer { margin-top: 4rem; }

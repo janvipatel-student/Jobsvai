@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<div class="d-flex justify-content-between"><h1>Employer dashboard</h1><a class="btn btn-primary" href="{% url 'job_create' %}">Post a job</a></div>
+<p><a href="{% url 'company_create' %}">Register another company</a> · <a href="{% url 'employer_applications' %}">View applications</a></p>
+<h3>Your companies</h3><ul>{% for c in companies %}<li>{{ c.name }} — {% if c.is_verified %}Verified{% else %}Pending verification{% endif %}</li>{% empty %}<li>No company registered.</li>{% endfor %}</ul>
+<h3>Your job postings</h3><ul>{% for j in jobs %}<li>{{ j.title }} — {{ j.get_job_type_display }}</li>{% empty %}<li>No jobs posted.</li>{% endfor %}</ul>
+{% endblock %}

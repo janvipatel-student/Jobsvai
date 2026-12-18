@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Find jobs</h1>
+<form method="get" class="row g-2 mb-4"><div class="col-md-9"><input class="form-control" name="q" value="{{ query }}" placeholder="Search title, skill or location"></div><div class="col-md-3"><button class="btn btn-primary w-100">Search</button></div></form>
+<div class="row g-3">{% for job in jobs %}
+<div class="col-md-6"><div class="card h-100"><div class="card-body"><h5>{{ job.title }}</h5><p>{{ job.company.name }} · {{ job.location }}</p><p>{{ job.get_job_type_display }} · {{ job.salary }}</p><a href="{% url 'job_detail' job.pk %}" class="btn btn-outline-primary">Details</a></div></div></div>
+{% empty %}<p>No jobs found.</p>{% endfor %}</div>
+{% endblock %}

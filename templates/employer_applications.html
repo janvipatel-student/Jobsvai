@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}<h1>Applications received</h1>
+{% for a in applications %}
+<div class="card mb-3"><div class="card-body"><h5>{{ a.job.title }} — {{ a.candidate.username }}</h5><p>{{ a.candidate.email }} · {{ a.get_status_display }}</p><p>{{ a.cover_letter|default:"No cover letter provided."|linebreaks }}</p>
+<form method="post" action="{% url 'update_application_status' a.pk %}">{% csrf_token %}
+<select name="status" class="form-select mb-2" style="max-width:220px">{% for value,label in a.STATUS %}<option value="{{ value }}" {% if a.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<button class="btn btn-sm btn-primary">Update status</button></form></div></div>
+{% empty %}<p>No applications received.</p>{% endfor %}{% endblock %}
