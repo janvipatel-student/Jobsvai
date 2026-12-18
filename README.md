@@ -1,3 +1,4 @@
+
 # JobsvaiPortal
 
 A Django + SQLite starter recruitment portal with candidate and employer workflows.
@@ -7,6 +8,7 @@ A Django + SQLite starter recruitment portal with candidate and employer workflo
 - pip
 
 ## Windows setup (PowerShell)
+
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -21,6 +23,7 @@ python manage.py runserver
 Open http://127.0.0.1:8000/
 
 Admin: http://127.0.0.1:8000/admin/
+
 Health API: http://127.0.0.1:8000/api/health/
 
 ## Main features included
@@ -34,5 +37,7 @@ Health API: http://127.0.0.1:8000/api/health/
 - SQLite database by default
 
 ## Notes
-The SQLite database is created automatically by `migrate`. Uploaded resumes are stored in `media/`.
+The SQLite database is created automatically by `migrate`.
+Uploaded resumes are stored in `media/`.
+
 This is a clean starter project; customize styling, validation, permissions, and production security before deployment.
